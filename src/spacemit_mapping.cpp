@@ -346,9 +346,8 @@ std::vector<Vec3> Map::GetMeshVertices(float minimum_weight) const
     const auto xyz = [](const Vec3& v) { return std::tie(v.x, v.y, v.z); };
     std::sort(points.begin(), points.end(),
         [&](const Vec3& a, const Vec3& b) { return xyz(a) < xyz(b); });
-    points.erase(std::unique(points.begin(), points.end(),
-                     [&](const Vec3& a, const Vec3& b) { return xyz(a) == xyz(b); }),
-        points.end());
+    const auto same = [&](const Vec3& a, const Vec3& b) { return xyz(a) == xyz(b); };
+    points.erase(std::unique(points.begin(), points.end(), same), points.end());
     return points;
 }
 

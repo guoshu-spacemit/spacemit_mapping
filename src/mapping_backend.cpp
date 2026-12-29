@@ -665,7 +665,8 @@ extern "C"
             {
                 RequireArgument(map && append, "The map or vertex callback is missing.");
                 native::MeshLayer mesh(map->layer.GetVoxelSize());
-                native::MeshExtractor extractor({minimum_weight, true});
+                // Millimetre welding can collapse distinct crossings near a voxel corner.
+                native::MeshExtractor extractor({minimum_weight, false});
                 extractor.UpdateAll(map->layer, mesh);
                 for (const auto& entry : mesh.GetBlocks())
                     for (const auto& point : entry.second.vertices)
